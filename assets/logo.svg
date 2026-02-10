@@ -1,0 +1,56 @@
+<svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="200" fill="#ffffff"/>
+
+  <!-- Circular orbit paths representing cycles -->
+  <circle cx="120" cy="100" r="60" fill="none" stroke="#e5e7eb" stroke-width="2" opacity="0.3"/>
+  <circle cx="120" cy="100" r="45" fill="none" stroke="#e5e7eb" stroke-width="2" opacity="0.3"/>
+  <circle cx="120" cy="100" r="30" fill="none" stroke="#e5e7eb" stroke-width="2" opacity="0.3"/>
+
+  <!-- Central icon - stylized globe/atlas -->
+  <circle cx="120" cy="100" r="40" fill="url(#grad1)" filter="url(#glow)" opacity="0.2"/>
+  <circle cx="120" cy="100" r="35" fill="none" stroke="url(#grad1)" stroke-width="3"/>
+
+  <!-- Meridian lines -->
+  <ellipse cx="120" cy="100" rx="10" ry="35" fill="none" stroke="url(#grad1)" stroke-width="2"/>
+  <ellipse cx="120" cy="100" rx="25" ry="35" fill="none" stroke="url(#grad1)" stroke-width="2"/>
+
+  <!-- Equator -->
+  <line x1="85" y1="100" x2="155" y2="100" stroke="url(#grad1)" stroke-width="2"/>
+
+  <!-- Orbiting particles (representing the cycle) -->
+  <circle cx="180" cy="100" r="4" fill="#2563eb">
+    <animateTransform attributeName="transform" type="rotate" from="0 120 100" to="360 120 100" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="90" cy="145" r="3" fill="#7c3aed">
+    <animateTransform attributeName="transform" type="rotate" from="120 120 100" to="480 120 100" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="155" cy="60" r="3" fill="#06b6d4">
+    <animateTransform attributeName="transform" type="rotate" from="240 120 100" to="600 120 100" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Text -->
+  <text x="220" y="90" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="48" font-weight="700" fill="url(#grad1)">
+    Atlas Cycle
+  </text>
+  <text x="220" y="120" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="16" fill="#64748b">
+    Unified Autonomous Engine for Scientific Discovery
+  </text>
+  <text x="220" y="145" font-family="'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#94a3b8">
+    Generation → Verification → Evolution
+  </text>
+</svg>
